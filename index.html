@@ -10,118 +10,453 @@
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
         body {
             background-color: #000000;
             color: #F2F2F2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .topbar {
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid #1E1E1E;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .topbar-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #F2F2F2;
+        }
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+        }
+        .brand-title {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+        .topbar-btn {
+            background-color: #1A1A1A;
+            color: #F2F2F2;
+            border: 1px solid #2E2E2E;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .topbar-btn:hover {
+            background-color: #242424;
+            border-color: #444444;
+        }
+        .container {
+            width: 100%;
+            max-width: 720px;
+            padding: 24px 20px 48px 20px;
+        }
+        .listing-card {
+            background-color: #0E0E0E;
+            border: 1px solid #1E1E1E;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .listing-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+        }
+        .app-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+        .app-icon-wrap {
+            width: 76px;
+            height: 76px;
+            border-radius: 18px;
+            background-color: #161616;
+            border: 1px solid #282828;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .card {
-            background-color: #141414;
-            border: 1px solid #242424;
-            border-radius: 20px;
-            padding: 32px 24px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-        }
-        .badge {
-            display: inline-block;
-            background-color: #1C1C1C;
-            border: 1px solid #333333;
-            color: #9A9A9A;
-            font-size: 12px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            margin-bottom: 16px;
-            letter-spacing: 0.5px;
+            overflow: hidden;
         }
         .app-icon {
-            width: 72px;
-            height: 72px;
-            border-radius: 16px;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            margin: 0 auto 14px auto;
             display: none;
-            border: 1px solid #2A2A2A;
-            background-color: #1C1C1C;
         }
-        h1 {
+        .app-icon-fallback {
             font-size: 24px;
             font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: -0.3px;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+        }
+        .app-head-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .app-dev {
+            font-size: 12px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+        .app-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #F2F2F2;
+            line-height: 1.2;
+            margin-bottom: 8px;
             word-break: break-word;
         }
-        p {
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tag-pill {
+            font-size: 11px;
             color: #9A9A9A;
-            font-size: 14px;
-            line-height: 1.5;
-            margin-bottom: 24px;
+            background-color: #161616;
+            border: 1px solid #262626;
+            padding: 3px 10px;
+            border-radius: 6px;
         }
-        .app-name {
-            color: #FFFFFF;
-            font-weight: 600;
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 22px;
+            padding: 14px 0;
+            border-top: 1px solid #1C1C1C;
+            border-bottom: 1px solid #1C1C1C;
+            text-align: center;
         }
-        .meta {
-            display: none;
-            font-size: 12px;
-            color: #777777;
-            margin-top: -14px;
-            margin-bottom: 20px;
+        .metric-item {
+            position: relative;
+            padding: 0 6px;
+        }
+        .metric-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 15%;
+            height: 70%;
+            width: 1px;
+            background-color: #222222;
+        }
+        .metric-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: #F2F2F2;
+            margin-bottom: 3px;
+        }
+        .metric-lbl {
+            font-size: 11px;
+            color: #888888;
+        }
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .actions-grid.single {
+            grid-template-columns: 1fr;
         }
         .btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             width: 100%;
-            padding: 14px 20px;
+            height: 44px;
+            padding: 0 20px;
             border-radius: 999px;
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
             cursor: pointer;
-            transition: opacity 0.2s;
+            transition: transform 0.15s, opacity 0.2s, background-color 0.2s;
         }
         .btn:active {
-            opacity: 0.8;
+            transform: scale(0.98);
+            opacity: 0.85;
         }
         .btn-primary {
-            background-color: #FFFFFF;
+            background: linear-gradient(120deg, #E2E2E2, #FFFFFF, #BDBDBD, #FFFFFF);
+            background-size: 200% 100%;
+            animation: shimmer 3.5s infinite linear;
             color: #000000;
-            margin-bottom: 10px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
         }
         .btn-secondary {
-            background-color: #1C1C1C;
+            background-color: #181818;
             color: #F2F2F2;
-            border: 1px solid #333333;
+            border: 1px solid #303030;
         }
-        .btn-apk {
-            display: none;
+        .btn-secondary:hover {
+            background-color: #202020;
+        }
+        .btn-tertiary {
             margin-top: 10px;
+            height: 38px;
             background-color: transparent;
             color: #9A9A9A;
-            border: 1px solid #242424;
-            font-size: 13px;
+            border: 1px solid #222222;
+            font-size: 12px;
             font-weight: 600;
+        }
+        .btn-tertiary:hover {
+            color: #F2F2F2;
+            border-color: #383838;
+        }
+        .verified-note {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            font-size: 11px;
+            color: #7A7A7A;
+        }
+        .screenshots-section {
+            margin-top: 22px;
+            display: none;
+        }
+        .section-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: #F2F2F2;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .screenshots-row {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scrollbar-width: none;
+        }
+        .screenshots-row::-webkit-scrollbar {
+            display: none;
+        }
+        .screenshot-img {
+            height: 230px;
+            width: auto;
+            min-width: 128px;
+            border-radius: 14px;
+            border: 1px solid #242424;
+            background-color: #141414;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .about-section {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #1C1C1C;
+        }
+        .about-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #B0B0B0;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+        .catalog-section {
+            margin-top: 12px;
+            display: none;
+        }
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 12px;
+        }
+        .catalog-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background-color: #0E0E0E;
+            border: 1px solid #1D1D1D;
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .catalog-item:hover {
+            background-color: #141414;
+            border-color: #333333;
+        }
+        .catalog-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background-color: #181818;
+            border: 1px solid #262626;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .catalog-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .catalog-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #F2F2F2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 3px;
+        }
+        .catalog-sub {
+            font-size: 12px;
+            color: #8A8A8A;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 12px;
+            color: #555555;
+        }
+        @media (max-width: 480px) {
+            .listing-card {
+                padding: 18px;
+                border-radius: 20px;
+            }
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            .app-title {
+                font-size: 20px;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="badge">NOIRE STORE</div>
-    <img id="appIcon" class="app-icon" alt="Icon">
-    <h1 id="title">Noire Store</h1>
-    <div id="meta" class="meta"></div>
-    <p id="subtitle">Официальный каталог приложений и игр от thetemirbolatov.</p>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="?" class="brand">
+            <span class="brand-dot"></span>
+            <span class="brand-title">Noire Store</span>
+        </a>
+        <a id="topDownloadStore" href="https://github.com/thetemirbolatov?tab=repositories" class="topbar-btn">Скачать магазин</a>
+    </div>
+</header>
 
-    <a id="openAppBtn" href="noirestore://open" class="btn btn-primary">Открыть в Noire Store</a>
-    <a id="downloadStoreBtn" href="https://github.com/thetemirbolatov?tab=repositories" class="btn btn-secondary">Скачать Noire Store (APK)</a>
-    <a id="directApkBtn" href="#" class="btn btn-apk">Скачать APK напрямую</a>
-</div>
+<main class="container">
+    <section class="listing-card">
+        <div class="app-header">
+            <div class="app-icon-wrap">
+                <img id="appIcon" class="app-icon" alt="Icon">
+                <span id="appIconFallback" class="app-icon-fallback">NS</span>
+            </div>
+            <div class="app-head-info">
+                <span class="app-dev">Noire Studio • thetemirbolatov</span>
+                <h1 id="title" class="app-title">Noire Store</h1>
+                <div id="tagsRow" class="tags-row">
+                    <span class="tag-pill">Официальный каталог</span>
+                    <span class="tag-pill">Android</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="metrics-bar">
+            <div class="metric-item">
+                <div id="metricVersion" class="metric-val">v1.0</div>
+                <div class="metric-lbl">Версия</div>
+            </div>
+            <div class="metric-item">
+                <div id="metricSize" class="metric-val">—</div>
+                <div class="metric-lbl">Размер</div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-val">3+</div>
+                <div class="metric-lbl">Возраст</div>
+            </div>
+            <div class="metric-item">
+                <div id="metricDate" class="metric-val">2026</div>
+                <div class="metric-lbl">Обновлено</div>
+            </div>
+        </div>
+
+        <div id="actionsGrid" class="actions-grid">
+            <a id="openAppBtn" href="noirestore://open" class="btn btn-primary">Открыть в Noire Store</a>
+            <a id="downloadStoreBtn" href="https://github.com/thetemirbolatov?tab=repositories" class="btn btn-secondary">Скачать Noire Store</a>
+        </div>
+
+        <a id="directApkBtn" href="#" class="btn btn-tertiary" style="display: none;">Скачать APK напрямую</a>
+
+        <div class="verified-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>Проверено • Официальный релиз GitHub</span>
+        </div>
+
+        <div id="screenshotsSection" class="screenshots-section">
+            <div class="section-heading">Скриншоты</div>
+            <div id="screenshotsRow" class="screenshots-row"></div>
+        </div>
+
+        <div class="about-section">
+            <div id="aboutHeading" class="section-heading">О приложении</div>
+            <p id="subtitle" class="about-text">Официальный минималистичный магазин приложений и игр от thetemirbolatov. Устанавливайте и обновляйте проверенные релизы напрямую.</p>
+        </div>
+    </section>
+
+    <section id="catalogSection" class="catalog-section">
+        <div class="section-heading">
+            <span>Другие релизы в Noire Store</span>
+        </div>
+        <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+
+    <div class="footer">Noire Store • Powered by GitHub Releases</div>
+</main>
 
 <script>
     (function () {
@@ -133,36 +468,153 @@
 
         const titleEl = document.getElementById("title");
         const subtitleEl = document.getElementById("subtitle");
-        const metaEl = document.getElementById("meta");
+        const aboutHeadingEl = document.getElementById("aboutHeading");
+        const tagsRowEl = document.getElementById("tagsRow");
         const iconEl = document.getElementById("appIcon");
+        const iconFallbackEl = document.getElementById("appIconFallback");
+        const metricVersionEl = document.getElementById("metricVersion");
+        const metricSizeEl = document.getElementById("metricSize");
+        const metricDateEl = document.getElementById("metricDate");
         const openBtn = document.getElementById("openAppBtn");
         const downloadStoreBtn = document.getElementById("downloadStoreBtn");
+        const topDownloadStoreBtn = document.getElementById("topDownloadStore");
         const directApkBtn = document.getElementById("directApkBtn");
+        const screenshotsSection = document.getElementById("screenshotsSection");
+        const screenshotsRow = document.getElementById("screenshotsRow");
+        const catalogSection = document.getElementById("catalogSection");
+        const catalogGrid = document.getElementById("catalogGrid");
+
+        function formatDate(iso) {
+            if (!iso) return "Недавно";
+            try {
+                const d = new Date(iso);
+                return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+            } catch (e) {
+                return iso.slice(0, 10);
+            }
+        }
+
+        function cleanMarkdown(md) {
+            if (!md) return "";
+            return md
+                .replace(/\[pkg:[a-zA-Z0-9._]+\]/g, "")
+                .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+                .replace(/<[^>]+>/g, "")
+                .replace(/[#*`~>]/g, "")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
+        }
+
+        function setIcon(url, fallbackText) {
+            iconFallbackEl.textContent = (fallbackText || "NS").slice(0, 2).toUpperCase();
+            if (!url) return;
+            iconEl.src = url;
+            iconEl.onload = function () {
+                iconEl.style.display = "block";
+                iconFallbackEl.style.display = "none";
+            };
+            iconEl.onerror = function () {
+                iconEl.style.display = "none";
+                iconFallbackEl.style.display = "block";
+            };
+        }
 
         fetch("https://api.github.com/users/" + GITHUB_USER + "/repos?per_page=100&sort=updated")
             .then(function (res) { return res.ok ? res.json() : []; })
             .then(function (repos) {
+                if (!Array.isArray(repos)) return;
+
                 const storeRepo = repos.find(function (r) {
                     const cleanName = (r.name || "").replace(/[-_]/g, "").toLowerCase();
                     const desc = (r.description || "").toLowerCase();
                     return desc.indexOf("[self-store]") !== -1 || cleanName === "noirestore";
                 });
-                if (!storeRepo) return;
 
-                downloadStoreBtn.href = storeRepo.html_url + "/releases/latest";
+                if (storeRepo) {
+                    downloadStoreBtn.href = storeRepo.html_url + "/releases/latest";
+                    topDownloadStoreBtn.href = storeRepo.html_url + "/releases/latest";
 
-                return fetch("https://api.github.com/repos/" + GITHUB_USER + "/" + storeRepo.name + "/releases/latest")
-                    .then(function (r) { return r.ok ? r.json() : null; })
-                    .then(function (rel) {
-                        if (!rel || !rel.assets) return;
-                        const apk = rel.assets.find(function (a) {
-                            return (a.name || "").toLowerCase().endsWith(".apk");
+                    fetch("https://api.github.com/repos/" + GITHUB_USER + "/" + storeRepo.name + "/releases/latest")
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .then(function (rel) {
+                            if (!rel || !rel.assets) return;
+                            const apk = rel.assets.find(function (a) {
+                                return (a.name || "").toLowerCase().endsWith(".apk");
+                            });
+                            if (apk && apk.browser_download_url) {
+                                downloadStoreBtn.href = apk.browser_download_url;
+                                topDownloadStoreBtn.href = apk.browser_download_url;
+                                downloadStoreBtn.textContent = "Скачать магазин (" + (rel.tag_name || "APK") + ")";
+                            }
+                            if (!repoName) {
+                                if (rel.tag_name) metricVersionEl.textContent = rel.tag_name;
+                                if (rel.published_at) metricDateEl.textContent = formatDate(rel.published_at);
+                                if (apk && apk.size) {
+                                    metricSizeEl.textContent = Math.max(1, Math.round(apk.size / (1024 * 1024))) + " МБ";
+                                }
+                                const storeIcon = "https://raw.githubusercontent.com/" + GITHUB_USER + "/" + storeRepo.name + "/main/icon.png";
+                                setIcon(storeIcon, "NS");
+                            }
                         });
-                        if (apk && apk.browser_download_url) {
-                            downloadStoreBtn.href = apk.browser_download_url;
-                            downloadStoreBtn.textContent = "Скачать Noire Store (" + (rel.tag_name || "APK") + ")";
-                        }
-                    });
+                }
+
+                const otherRepos = repos.filter(function (r) {
+                    const cleanName = (r.name || "").replace(/[-_]/g, "").toLowerCase();
+                    const desc = (r.description || "").toLowerCase();
+                    const isSelf = desc.indexOf("[self-store]") !== -1 || cleanName === "noirestore";
+                    const isCurrent = repoName && r.name.toLowerCase() === repoName.toLowerCase();
+                    return !isSelf && !isCurrent && !r.fork;
+                }).slice(0, 8);
+
+                otherRepos.forEach(function (r) {
+                    fetch("https://api.github.com/repos/" + GITHUB_USER + "/" + r.name + "/releases/latest")
+                        .then(function (res) { return res.ok ? res.json() : null; })
+                        .then(function (rel) {
+                            if (!rel || !rel.assets) return;
+                            const hasApk = rel.assets.some(function (a) {
+                                return (a.name || "").toLowerCase().endsWith(".apk");
+                            });
+                            if (!hasApk) return;
+
+                            const iconAsset = rel.assets.find(function (a) {
+                                const n = (a.name || "").toLowerCase();
+                                return (n.indexOf("icon") !== -1 || n.indexOf("logo") !== -1) &&
+                                       (n.endsWith(".png") || n.endsWith(".jpg") || n.endsWith(".webp"));
+                            });
+                            const itemIcon = iconAsset
+                                ? iconAsset.browser_download_url
+                                : "https://raw.githubusercontent.com/" + GITHUB_USER + "/" + r.name + "/main/icon.png";
+
+                            const card = document.createElement("a");
+                            card.className = "catalog-item";
+                            card.href = "?app=" + encodeURIComponent(r.name);
+
+                            const img = document.createElement("img");
+                            img.className = "catalog-icon";
+                            img.src = itemIcon;
+                            img.alt = r.name;
+                            img.onerror = function () { this.style.display = "none"; };
+
+                            const info = document.createElement("div");
+                            info.className = "catalog-info";
+
+                            const t = document.createElement("div");
+                            t.className = "catalog-title";
+                            t.textContent = (rel.name && rel.name.trim()) ? rel.name.trim() : r.name;
+
+                            const s = document.createElement("div");
+                            s.className = "catalog-sub";
+                            s.textContent = (rel.tag_name || "v1.0") + " • " + (r.topics && r.topics.length ? r.topics.slice(0, 2).join(", ") : "Приложение");
+
+                            info.appendChild(t);
+                            info.appendChild(s);
+                            card.appendChild(img);
+                            card.appendChild(info);
+                            catalogGrid.appendChild(card);
+                            catalogSection.style.display = "block";
+                        })
+                        .catch(function () {});
+                });
             })
             .catch(function () {});
 
@@ -171,12 +623,38 @@
 
             document.title = repoName + " — Noire Store";
             titleEl.textContent = repoName;
-            subtitleEl.innerHTML = 'Откройте <span class="app-name">' + repoName + '</span> в Noire Store или скачайте магазин, если он ещё не установлен.';
+            setIcon(null, repoName);
             openBtn.href = deepLink;
 
             setTimeout(function () {
                 window.location.href = deepLink;
             }, 250);
+
+            fetch("https://api.github.com/repos/" + GITHUB_USER + "/" + encodeURIComponent(repoName))
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (repoData) {
+                    if (!repoData || !Array.isArray(repoData.topics) || repoData.topics.length === 0) return;
+                    const isGame = repoData.topics.some(function (t) {
+                        return t.toLowerCase() === "game" || t.toLowerCase() === "games";
+                    });
+                    aboutHeadingEl.textContent = isGame ? "Об этой игре" : "О приложении";
+
+                    const visibleTopics = repoData.topics.filter(function (t) {
+                        const l = t.toLowerCase();
+                        return l !== "game" && l !== "games" && l !== "android";
+                    }).slice(0, 4);
+
+                    if (visibleTopics.length > 0) {
+                        tagsRowEl.innerHTML = "";
+                        visibleTopics.forEach(function (topic) {
+                            const span = document.createElement("span");
+                            span.className = "tag-pill";
+                            span.textContent = topic.charAt(0).toUpperCase() + topic.slice(1);
+                            tagsRowEl.appendChild(span);
+                        });
+                    }
+                })
+                .catch(function () {});
 
             fetch("https://api.github.com/repos/" + GITHUB_USER + "/" + encodeURIComponent(repoName) + "/releases/latest")
                 .then(function (res) { return res.ok ? res.json() : null; })
@@ -186,7 +664,11 @@
                     const appTitle = (rel.name && rel.name.trim()) ? rel.name.trim() : repoName;
                     document.title = appTitle + " — Noire Store";
                     titleEl.textContent = appTitle;
-                    subtitleEl.innerHTML = 'Откройте <span class="app-name">' + appTitle + '</span> в Noire Store или скачайте магазин, если он ещё не установлен.';
+
+                    const cleanedDesc = cleanMarkdown(rel.body);
+                    if (cleanedDesc) {
+                        subtitleEl.textContent = cleanedDesc;
+                    }
 
                     const assets = rel.assets || [];
                     const apkAsset = assets.find(function (a) {
@@ -198,26 +680,42 @@
                                (n.endsWith(".png") || n.endsWith(".jpg") || n.endsWith(".webp"));
                     });
 
-                    const metaParts = [];
-                    if (rel.tag_name) metaParts.push(rel.tag_name);
-                    if (apkAsset && apkAsset.size) {
-                        const mb = Math.max(1, Math.round(apkAsset.size / (1024 * 1024)));
-                        metaParts.push(mb + " МБ");
+                    const screens = assets.filter(function (a) {
+                        const n = (a.name || "").toLowerCase();
+                        const isImg = n.endsWith(".png") || n.endsWith(".jpg") || n.endsWith(".webp");
+                        const isIconOrBanner = n.indexOf("icon") !== -1 || n.indexOf("logo") !== -1 || n.startsWith("banner") || n.startsWith("cover");
+                        return isImg && !isIconOrBanner;
+                    }).sort(function (a, b) {
+                        const numA = parseInt((a.name.match(/\d+/) || ["9999"])[0], 10);
+                        const numB = parseInt((b.name.match(/\d+/) || ["9999"])[0], 10);
+                        return numA - numB;
+                    });
+
+                    if (screens.length > 0) {
+                        screenshotsRow.innerHTML = "";
+                        screens.forEach(function (sc) {
+                            const img = document.createElement("img");
+                            img.className = "screenshot-img";
+                            img.src = sc.browser_download_url;
+                            img.alt = appTitle;
+                            screenshotsRow.appendChild(img);
+                        });
+                        screenshotsSection.style.display = "block";
                     }
-                    if (metaParts.length > 0) {
-                        metaEl.textContent = metaParts.join(" • ");
-                        metaEl.style.display = "block";
+
+                    if (rel.tag_name) metricVersionEl.textContent = rel.tag_name;
+                    if (rel.published_at) metricDateEl.textContent = formatDate(rel.published_at);
+                    if (apkAsset && apkAsset.size) {
+                        metricSizeEl.textContent = Math.max(1, Math.round(apkAsset.size / (1024 * 1024))) + " МБ";
                     }
 
                     const fallbackIcon = "https://raw.githubusercontent.com/" + GITHUB_USER + "/" + encodeURIComponent(repoName) + "/main/icon.png";
-                    iconEl.src = iconAsset ? iconAsset.browser_download_url : fallbackIcon;
-                    iconEl.onload = function () { iconEl.style.display = "block"; };
-                    iconEl.onerror = function () { iconEl.style.display = "none"; };
+                    setIcon(iconAsset ? iconAsset.browser_download_url : fallbackIcon, appTitle);
 
                     if (apkAsset && apkAsset.browser_download_url) {
                         directApkBtn.href = apkAsset.browser_download_url;
                         directApkBtn.textContent = "Скачать APK напрямую (" + appTitle + ")";
-                        directApkBtn.style.display = "block";
+                        directApkBtn.style.display = "flex";
                     }
                 })
                 .catch(function () {});
