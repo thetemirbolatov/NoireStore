@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noire Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #000000;
+            color: #F2F2F2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background-color: #141414;
+            border: 1px solid #242424;
+            border-radius: 20px;
+            padding: 32px 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #1C1C1C;
+            border: 1px solid #333333;
+            color: #9A9A9A;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+        .app-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            object-fit: cover;
+            margin: 0 auto 14px auto;
+            display: none;
+            border: 1px solid #2A2A2A;
+            background-color: #1C1C1C;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+            word-break: break-word;
+        }
+        p {
+            color: #9A9A9A;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+        .app-name {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .meta {
+            display: none;
+            font-size: 12px;
+            color: #777777;
+            margin-top: -14px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:active {
+            opacity: 0.8;
+        }
+        .btn-primary {
+            background-color: #FFFFFF;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+        .btn-secondary {
+            background-color: #1C1C1C;
+            color: #F2F2F2;
+            border: 1px solid #333333;
+        }
+        .btn-apk {
+            display: none;
+            margin-top: 10px;
+            background-color: transparent;
+            color: #9A9A9A;
+            border: 1px solid #242424;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="badge">NOIRE STORE</div>
+    <img id="appIcon" class="app-icon" alt="Icon">
+    <h1 id="title">Noire Store</h1>
+    <div id="meta" class="meta"></div>
+    <p id="subtitle">Официальный каталог приложений и игр от thetemirbolatov.</p>
+
+    <a id="openAppBtn" href="noirestore://open" class="btn btn-primary">Открыть в Noire Store</a>
+    <a id="downloadStoreBtn" href="https://github.com/thetemirbolatov?tab=repositories" class="btn btn-secondary">Скачать Noire Store (APK)</a>
+    <a id="directApkBtn" href="#" class="btn btn-apk">Скачать APK напрямую</a>
+</div>
+
+<script>
+    (function () {
+        const GITHUB_USER = "thetemirbolatov";
+        const params = new URLSearchParams(window.location.search);
+
+        const rawRepo = params.get("app") || params.get("repo") || window.location.hash.replace(/^#/, "");
+        const repoName = rawRepo ? decodeURIComponent(rawRepo).trim() : "";
+
+        const titleEl = document.getElementById("title");
+        const subtitleEl = document.getElementById("subtitle");
+        const metaEl = document.getElementById("meta");
+        const iconEl = document.getElementById("appIcon");
+        const openBtn = document.getElementById("openAppBtn");
+        const downloadStoreBtn = document.getElementById("downloadStoreBtn");
+        const directApkBtn = document.getElementById("directApkBtn");
+
+        fetch("https://api.github.com/users/" + GITHUB_USER + "/repos?per_page=100&sort=updated")
+            .then(function (res) { return res.ok ? res.json() : []; })
+            .then(function (repos) {
+                const storeRepo = repos.find(function (r) {
+                    const cleanName = (r.name || "").replace(/[-_]/g, "").toLowerCase();
+                    const desc = (r.description || "").toLowerCase();
+                    return desc.indexOf("[self-store]") !== -1 || cleanName === "noirestore";
+                });
+                if (!storeRepo) return;
+
+                downloadStoreBtn.href = storeRepo.html_url + "/releases/latest";
+
+                return fetch("https://api.github.com/repos/" + GITHUB_USER + "/" + storeRepo.name + "/releases/latest")
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (rel) {
+                        if (!rel || !rel.assets) return;
+                        const apk = rel.assets.find(function (a) {
+                            return (a.name || "").toLowerCase().endsWith(".apk");
+                        });
+                        if (apk && apk.browser_download_url) {
+                            downloadStoreBtn.href = apk.browser_download_url;
+                            downloadStoreBtn.textContent = "Скачать Noire Store (" + (rel.tag_name || "APK") + ")";
+                        }
+                    });
+            })
+            .catch(function () {});
+
+        if (repoName) {
+            const deepLink = "noirestore://open?app=" + encodeURIComponent(repoName);
+
+            document.title = repoName + " — Noire Store";
+            titleEl.textContent = repoName;
+            subtitleEl.innerHTML = 'Откройте <span class="app-name">' + repoName + '</span> в Noire Store или скачайте магазин, если он ещё не установлен.';
+            openBtn.href = deepLink;
+
+            setTimeout(function () {
+                window.location.href = deepLink;
+            }, 250);
+
+            fetch("https://api.github.com/repos/" + GITHUB_USER + "/" + encodeURIComponent(repoName) + "/releases/latest")
+                .then(function (res) { return res.ok ? res.json() : null; })
+                .then(function (rel) {
+                    if (!rel) return;
+
+                    const appTitle = (rel.name && rel.name.trim()) ? rel.name.trim() : repoName;
+                    document.title = appTitle + " — Noire Store";
+                    titleEl.textContent = appTitle;
+                    subtitleEl.innerHTML = 'Откройте <span class="app-name">' + appTitle + '</span> в Noire Store или скачайте магазин, если он ещё не установлен.';
+
+                    const assets = rel.assets || [];
+                    const apkAsset = assets.find(function (a) {
+                        return (a.name || "").toLowerCase().endsWith(".apk");
+                    });
+                    const iconAsset = assets.find(function (a) {
+                        const n = (a.name || "").toLowerCase();
+                        return (n.indexOf("icon") !== -1 || n.indexOf("logo") !== -1) &&
+                               (n.endsWith(".png") || n.endsWith(".jpg") || n.endsWith(".webp"));
+                    });
+
+                    const metaParts = [];
+                    if (rel.tag_name) metaParts.push(rel.tag_name);
+                    if (apkAsset && apkAsset.size) {
+                        const mb = Math.max(1, Math.round(apkAsset.size / (1024 * 1024)));
+                        metaParts.push(mb + " МБ");
+                    }
+                    if (metaParts.length > 0) {
+                        metaEl.textContent = metaParts.join(" • ");
+                        metaEl.style.display = "block";
+                    }
+
+                    const fallbackIcon = "https://raw.githubusercontent.com/" + GITHUB_USER + "/" + encodeURIComponent(repoName) + "/main/icon.png";
+                    iconEl.src = iconAsset ? iconAsset.browser_download_url : fallbackIcon;
+                    iconEl.onload = function () { iconEl.style.display = "block"; };
+                    iconEl.onerror = function () { iconEl.style.display = "none"; };
+
+                    if (apkAsset && apkAsset.browser_download_url) {
+                        directApkBtn.href = apkAsset.browser_download_url;
+                        directApkBtn.textContent = "Скачать APK напрямую (" + appTitle + ")";
+                        directApkBtn.style.display = "block";
+                    }
+                })
+                .catch(function () {});
+        } else {
+            setTimeout(function () {
+                window.location.href = "noirestore://open";
+            }, 350);
+        }
+    })();
+</script>
+
+</body>
+</html>
